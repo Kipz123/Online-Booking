@@ -37,4 +37,8 @@ public class PaymentController {
     public List<PaymentResponse> getPaymentsForReservation(@PathVariable Long reservationId){
         return paymentService.getPaymentsForReservation(reservationId);
     }
+    @GetMapping
+    public List<Payment> getAllPayments(){
+        return paymentService.getAllPayments();
+    }
 }

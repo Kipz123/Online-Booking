@@ -7,7 +7,8 @@ import com.online.booking.dto.SeatResponse;
 import com.online.booking.services.FlightService;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
-
+import com.online.booking.dto.FlightResponse;
+import com.online.booking.repository.FlightRepository;   
 
 
 import java.util.List;
@@ -19,6 +20,8 @@ public class FlightController {
     
     @Autowired
     private final FlightService flightService;
+    @Autowired
+    private FlightRepository flightRepo;
     
     public FlightController(FlightService flightService){
         this.flightService = flightService;
@@ -44,6 +47,10 @@ public class FlightController {
     @GetMapping("{id}/seats")
     public List<SeatResponse> getAvailableSeats(@PathVariable Long id){
         return flightService.getAvailableSeats(id);
+    }
+    @GetMapping
+    public List<Flight>getAllFlights(){
+        return flightRepo.findAll();
     }
     
 }

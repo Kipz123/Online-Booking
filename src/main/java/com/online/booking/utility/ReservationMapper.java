@@ -24,15 +24,16 @@ public class ReservationMapper {
                 .map(s -> new SegmentResponse(
                         s.getId(),
                         s.getSegmentOrder(),
-                        new FlightResponse(
+ 
+                      new FlightResponse(
                                 s.getFlight().getId(),
                                 s.getFlight().getFlightNumber(),
                                 s.getFlight().getOrigin(),
                                 s.getFlight().getDestination(),
-                                s.getFlight().getDeparture() != null ? s.getFlight().getDeparture().toString() : null,
-                                s.getFlight().getArrivalTime() != null ? s.getFlight().getArrivalTime().toString() : null,
+                                s.getFlight().getDepartureTime() ,
+                                s.getFlight().getArrivalTime() ,
                                 s.getFlight().getStatus()
-                        ),
+                        ), 
                         new SeatResponse(
                                 s.getSeat().getId(),
                                 s.getSeat().getSeatNumber(),
@@ -58,9 +59,14 @@ public class ReservationMapper {
             seat.getId(),
             seat.getSeatNumber(),
             seat.getCabinClass(),
+
             seat.getStatus()
         );
     }
 }
 
 }
+
+
+
+ 

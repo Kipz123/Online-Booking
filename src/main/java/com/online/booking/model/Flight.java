@@ -29,7 +29,7 @@ public class Flight {
     private String origin;
     private String destination;
     
-    private LocalDateTime departure;
+    private LocalDateTime departureTime;
     private LocalDateTime arrivalTime;
     
     private String status; 

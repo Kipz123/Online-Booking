@@ -2,6 +2,7 @@ package com.online.booking.services;
 
 import com.online.booking.dto.FlightRequest;
 import com.online.booking.dto.SeatResponse;
+import com.online.booking.dto.FlightResponse;
 import com.online.booking.model.Flight;
 import com.online.booking.model.Seat;
 import com.online.booking.repository.FlightRepository;
@@ -32,7 +33,7 @@ public class FlightService {
                 .flightNumber(request.getFlightNumber())
                 .origin(request.getOrigin())
                 .destination(request.getDestination())
-                .departure(request.getDepartureTime())
+                .departureTime(request.getDepartureTime())
                 .arrivalTime(request.getArrivalTime())
                 .status(request.getStatus())
                 .build();
@@ -98,4 +99,6 @@ public class FlightService {
                 .map(SeatMapper::toDto )
                 .toList();
     }
+
+    
 }
